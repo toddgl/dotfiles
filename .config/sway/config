@@ -7,8 +7,14 @@
 set $path_cmd export PATH="$HOME/.local/bin:$PATH"
 exec_always $path_cmd
 
+# Enablke xwayland
+xwayland enable
+
+# Start pipewire
+exec pipewire
+
 # Export environment variables to D-Bus for the current session
-exec dbus-update-activation-environment --all
+exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway XDG_SESSION_TYPE=wayland
 
 # Start gnome-keyring-daemon and components manually
 exec eval $(/usr/local/bin/gnome-keyring-daemon --start --components=secrets,ssh,pkcs11)
@@ -160,7 +166,7 @@ input type:keyboard {
     bindsym $mod+Shift+w exec /usr/local/bin/foot -e /bin/sh -c 'cd /home/glenn/Pictures/wallpapers || exit 1; exec /usr/local/bin/lf'
 
     # Exit sway (logs you out of your Wayland session)
-    bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
+    bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'killall -9 windows 2>/dev/null; swaymsg exit'
 #
 # Moving around:
 #
@@ -313,3 +319,16 @@ bindsym $mod+r mode "resize"
 exec waybar
 
 include /usr/local/etc/sway/config.d/*
+
+input "9639:64097:Compx_2.4G_Receiver_Mouse" {
+    # Fixes the sudden acceleration jumps
+    accel_profile "flat"
+    pointer_accel 0.0
+    
+    # Lowers scroll sensitivity to counteract the erratic scaling
+    scroll_factor 0.3
+
+    # Reverses the scroll direction
+    natural_scroll enabled
+}
+
