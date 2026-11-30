@@ -1,0 +1,31 @@
+#!/bin/csh
+
+# 1. Set environment for Qt/Wayland tray compatibility
+setenv XDG_CURRENT_DESKTOP sway
+setenv QT_QPA_PLATFORM "wayland;xcb"
+
+# 2. Restart Waybar
+# Kill existing instance and start fresh to reset the tray watcher
+pkill waybar
+sleep 1
+waybar &
+
+# 3. Wait for the SNI watcher to stabilize
+# 3 seconds is generally the "sweet spot" on FreeBSD for the bar to be ready
+sleep 3
+
+# 4. Refresh Nextcloud
+# Restarting the process is the only way to force a re-registration 
+# if the icon fails to appear on initial boot
+pkill nextcloud
+nextcloud --background &
+
+# 5. Refresh KeePassXC
+pkill keepassxc
+keepassxc &
+
+# 6. Refresh SwayNC (Optional but recommended)
+if ( `pgrep swaync` != "" ) then
+    swaync-client -R
+    swaync-client -rs
+endif

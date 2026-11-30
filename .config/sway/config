@@ -4,7 +4,8 @@
 #
 # Read `man 5 sway` for a complete reference.
 
-set $path_cmd export PATH="$HOME/.local/bin:$PATH"
+set $path_cmd export PATH="$HOME/.local/bin:$PATH"; export BROWSER="$HOME/.local/bin/firefox-sway-focus"
+
 exec_always $path_cmd
 
 # Enablke xwayland
@@ -14,7 +15,7 @@ xwayland enable
 exec pipewire
 
 # Export environment variables to D-Bus for the current session
-exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway XDG_SESSION_TYPE=wayland
+exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway XDG_SESSION_TYPE=wayland GDK_BACKEND
 
 # Start gnome-keyring-daemon and components manually
 exec eval $(/usr/local/bin/gnome-keyring-daemon --start --components=secrets,ssh,pkcs11)
@@ -46,6 +47,16 @@ exec_always swaync
 # Ensures Waybar's SNI watcher is active before apps launch
 exec sleep 3 && nextcloud --background
 exec sleep 3 && keepassxc
+
+# Automatically assign Firefox to Workspace 2
+assign [app_id="firefox"] 2
+
+# Focus Firefox when it demands attention/urgency
+for_window [app_id="firefox"] focus
+
+# Automatically assign Thunderbird to Workspace 3 and set opacity
+assign [app_id="thunderbird"] 3
+for_window [app_id="thunderbird"] opacity 0.98
 
 # Start terminal apps on Workspace 1
 assign [title="^Calcurse$"] 1
@@ -151,6 +162,9 @@ input type:keyboard {
 
     # Start your launcher
     bindsym $mod+d exec $menu
+
+    # Bind a shortcut to instantly open Thunderbird on native Wayland
+    bindsym $mod+m exec env MOZ_ENABLE_WAYLAND=1 thunderbird
 
     # Drag floating windows by holding down $mod and left mouse button.
     # Resize them with right mouse button + $mod.
