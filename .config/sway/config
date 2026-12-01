@@ -249,7 +249,7 @@ bindsym $mod+r mode "resize"
     bindsym $mod+Shift+b exec ~/.local/bin/refresh-waybar
 
     # Special keys to open walker-launcher for buku searches (removed hardcoded /usr/local/bin)
-    bindsym $mod+Shift+z exec walker-launcher
+    bindsym $mod+Shift+z exec sh -c 'walker-launcher || walker'
 
     # Show swaync
     bindsym $mod+Shift+n exec swaync-client -t -sw

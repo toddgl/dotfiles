@@ -1,0 +1,7 @@
+#!/bin/sh
+
+# Focus workspace 2 and bring focus to Firefox using swaymsg
+swaymsg '[app_id="firefox"] focus' || swaymsg 'workspace number 2'
+
+# Pass all arguments (the URL) directly to Firefox
+exec firefox "$@"
