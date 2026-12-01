@@ -39,7 +39,8 @@ exec_always swaync
 # --- Added Delay for Tray Applications ---
 # Ensures Waybar's SNI watcher is active before apps launch
 exec sleep 3 && nextcloud --background
-exec sleep 3 && keepassxc
+exec sh -c 'PATH="$HOME/.local/bin:$PATH"; sleep 3 && exec keepassxc'
+
 
 # Automatically assign Firefox to Workspace 2
 assign [app_id="firefox"] 2
