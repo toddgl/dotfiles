@@ -13,7 +13,7 @@
     "memory", 
     "cpu", 
     "custom/memory", 
-    "custom/conky", 
+    "battery",
     "tray"
   ],
 
@@ -49,12 +49,6 @@
     "interval": 3
   },
 
-  "custom/conky": {
-    "format": "󰔷",
-    "tooltip": "Toggle system widget",
-    "on-click": "~/.local/bin/toggle-conky"
-  },
-
   "custom/topmenu": {
     "exec": "~/.local/bin/waybar-topmenu",
     "interval": 10,
@@ -76,6 +70,18 @@
     "format": "󰘚 {percentage}%",
     "tooltip": true
   },
+
+  "battery": {
+    "states": {
+        "warning": 30,
+        "critical": 15
+    },
+    "format": "{icon} {capacity}%",
+    "format-charging": "   {capacity}%",
+    "format-plugged": " {capacity}%",
+    "format-alt": "{icon} {time}",
+    "format-icons": ["  ", "  ", "  ", "  ", "  ", "  ", "  ", "  ", "  ", "  ", "  "]
+    },
 
   "tray": {
     "icon-size": 16,

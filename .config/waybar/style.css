@@ -47,6 +47,18 @@ window#waybar {
   font-weight: bold;
 }
 
+#battery.charging, #battery.plugged {
+    color: #a6e3a1;
+}
+
+#battery.warning:not(.charging) {
+    color: #f9e2af;
+}
+
+#battery.critical:not(.charging) {
+    color: #f38ba8;
+}
+
 #tray widget {
   margin: 0 6px;
 }
