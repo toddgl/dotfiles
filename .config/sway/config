@@ -16,6 +16,12 @@ xwayland enable
 # Export environment variables to D-Bus for the current session
 exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway XDG_SESSION_TYPE=wayland GDK_BACKEND
 
+#
+# Status Bar:
+#
+# Wait for D-Bus session bus before starting Waybar so the tray registers reliably
+exec sh -c 'for i in $(seq 1 20); do dbus-send --session --dest=org.freedesktop.DBus --type=method_call --print-reply /org/freedesktop/DBus org.freedesktop.DBus.ListNames >/dev/null 2>&1 && break; sleep 0.2; done; exec waybar'
+
 ### Variables
 #
 # Logo key. Use Mod1 for Alt.
@@ -59,9 +65,9 @@ assign [title="^Btop$"] 1
 # Start the server
 exec_always foot --server
 
-# Launch terminal apps with a slight delay to ensure the server is up
-exec sleep 0.5 && footclient --title "Calcurse" calcurse
-exec sleep 0.5 && footclient --title "Btop" btop
+# Launch terminal apps once the foot server socket is ready
+exec sh -c 'PATH="$HOME/.local/bin:/usr/local/bin:$PATH"; sleep 1.5; footclient --title "Calcurse" calcurse'
+exec sh -c 'PATH="$HOME/.local/bin:/usr/local/bin:$PATH"; sleep 1.7; footclient --title "Btop" btop'
 
 # Set Workspace 1 to horizontal layout by default
 workspace 1 layout splith
@@ -272,11 +278,6 @@ bindsym $mod+r mode "resize"
         resize set 1000 px 600 px
         move position center
     }
-
-#
-# Status Bar:
-#
-exec waybar
 
 # Load OS-specific settings (linked automatically at top of file)
 include ~/.config/sway/os.conf
