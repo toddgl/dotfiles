@@ -279,5 +279,17 @@ bindsym $mod+r mode "resize"
         move position center
     }
 
+		# Floating popup rule for the Textual README viewer
+		for_window [app_id="config-readme-tui"] {
+				floating enable
+				resize set width 75 ppt height 75 ppt
+				move position center
+				border pixel 2
+		}
+
+# Launch shortcut
+bindsym $mod+Shift+r exec ~/.local/bin/config-readme-popup
+
+
 # Load OS-specific settings (linked automatically at top of file)
 include ~/.config/sway/os.conf

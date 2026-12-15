@@ -1,0 +1,5 @@
+#!/bin/sh
+APP="$HOME/.local/share/config-viewer/main.py"
+# Replace 'foot' with 'alacritty' or 'kitty' if preferred (use --class for alacritty/kitty)
+exec foot --app-id="config-readme-tui" -e python "$APP"
+
