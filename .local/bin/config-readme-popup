@@ -1,5 +1,21 @@
 #!/bin/sh
-APP="$HOME/.local/share/config-viewer/main.py"
-# Replace 'foot' with 'alacritty' or 'kitty' if preferred (use --class for alacritty/kitty)
-exec foot --app-id="config-readme-tui" -e python "$APP"
 
+export PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
+
+APP="$HOME/.local/share/config-viewer/main.py"
+TMP_OUT=$(mktemp) || exit 1
+
+exec kitty --class="config-readme-tui" sh -c '
+    python3 "$1" "$2"
+    TARGET=$(cat "$2")
+    rm -f "$2"
+    if [ -n "$TARGET" ] && [ -e "$TARGET" ]; then
+        if [ -d "$TARGET" ]; then
+            cd "$TARGET" || exit 1
+            exec nvim .
+        else
+            cd "$(dirname "$TARGET")" || exit 1
+            exec nvim "$TARGET"
+        fi
+    fi
+' _ "$APP" "$TMP_OUT"

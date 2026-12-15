@@ -14,3 +14,4 @@
 
 #OS configs
 .config/sway/os.conf
+/.local/share/config-viewer

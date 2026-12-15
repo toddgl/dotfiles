@@ -279,6 +279,9 @@ bindsym $mod+r mode "resize"
         move position center
     }
 
+    # Git README Viewer
+    bindsym $mod+Shift+r exec ~/.local/bin/config-readme-popup
+
 		# Floating popup rule for the Textual README viewer
 		for_window [app_id="config-readme-tui"] {
 				floating enable
@@ -286,9 +289,6 @@ bindsym $mod+r mode "resize"
 				move position center
 				border pixel 2
 		}
-
-# Launch shortcut
-bindsym $mod+Shift+r exec ~/.local/bin/config-readme-popup
 
 
 # Load OS-specific settings (linked automatically at top of file)
