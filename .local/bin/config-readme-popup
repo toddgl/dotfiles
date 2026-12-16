@@ -1,12 +1,14 @@
 #!/bin/sh
 
 export PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
+export LANG="en_US.UTF-8"
+export LC_All="en_US.UTF-8"
 
 APP="$HOME/.local/share/config-viewer/main.py"
 TMP_OUT=$(mktemp) || exit 1
 
 exec kitty --class="config-readme-tui" sh -c '
-    python3 "$1" "$2"
+    python "$1" "$2"
     TARGET=$(cat "$2")
     rm -f "$2"
     if [ -n "$TARGET" ] && [ -e "$TARGET" ]; then
