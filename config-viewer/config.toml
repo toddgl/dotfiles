@@ -19,4 +19,4 @@ max_depth = 3  # Finds nested projects inside Documents/Bin subfolders
 # Specific standalone repositories to always include
 [[repos]]
 tag = "git"
-path = "~/git/docfiles"
+path = "~/git/dotfiles"
