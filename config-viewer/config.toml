@@ -1,0 +1,22 @@
+# ~/.config/config-viewer/config.toml
+
+# Directories to scan for Git repositories
+[[roots]]
+tag = "config"
+path = "~/.config"
+max_depth = 1
+
+[[roots]]
+tag = "share"
+path = "~/.local/share"
+max_depth = 1
+
+[[roots]]
+tag = "bin"
+path = "~/Documents/Bin"
+max_depth = 3  # Finds nested projects inside Documents/Bin subfolders
+
+# Specific standalone repositories to always include
+[[repos]]
+tag = "git"
+path = "~/git/docfiles"
