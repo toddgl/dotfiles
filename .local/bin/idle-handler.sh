@@ -1,9 +1,14 @@
 #!/bin/sh
-# Kill any existing swayidle instances
-pkill swayidle
+pkill -x swayidle 2>/dev/null
 
-# Start swayidle
+if [ "$(uname -s)" = "FreeBSD" ]; then
+    CMD_OFF='swaymsg "output * dpms off"'
+    CMD_ON='swaymsg "output * dpms on"'
+else
+    CMD_OFF='swaymsg "output * power off"'
+    CMD_ON='swaymsg "output * power on"'
+fi
+
 swayidle -w \
-    timeout 600 'swaymsg "output * power off"' \
-    resume 'swaymsg "output * power on"; pkill swaync; swaync & sleep 1; ~/.local/bin/refresh-apps.sh' \
-    after-resume '~/.local/bin/refresh-waybar'
+    timeout 600 "$CMD_OFF" \
+    resume "$CMD_ON; ~/.local/bin/refresh-waybar; ~/.local/bin/refresh-apps.sh" &

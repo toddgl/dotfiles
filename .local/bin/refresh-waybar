@@ -1,29 +1,37 @@
 #!/bin/sh
+# ~/.local/bin/refresh-waybar
 
 export PATH="$HOME/.local/bin:$PATH"
 export XDG_CURRENT_DESKTOP=sway
 export QT_QPA_PLATFORM="wayland;xcb"
 
-# 1. Kill ONLY the exact 'waybar' binary (not 'refresh-waybar')
-pkill -x waybar
+# 1. Restart Waybar
+pkill -x waybar 2>/dev/null
 sleep 1
-nohup waybar >/dev/null 2>&1 &
+waybar >/dev/null 2>&1 &
 
 # 2. Wait for the SNI watcher to stabilize
 sleep 3
 
-# 3. Refresh Nextcloud
-pkill -x nextcloud
-nohup nextcloud --background >/dev/null 2>&1 &
-
-# 4. Refresh KeePassXC
-pkill -x keepassxc 2>/dev/null
-flatpak kill org.keepassxc.KeePassXC 2>/dev/null
-nohup keepassxc >/dev/null 2>&1 &
-
-# 5. Refresh SwayNC
-if pgrep -x swaync >/dev/null 2>&1; then
-    swaync-client -R
-    swaync-client -rs
+# 3. Refresh Nextcloud (if installed)
+if command -v nextcloud >/dev/null 2>&1; then
+    pkill -x nextcloud 2>/dev/null
+    nextcloud --background >/dev/null 2>&1 &
 fi
 
+# 4. Refresh KeePassXC (native or Flatpak)
+if command -v keepassxc >/dev/null 2>&1; then
+    pkill -x keepassxc 2>/dev/null
+    keepassxc >/dev/null 2>&1 &
+elif command -v flatpak >/dev/null 2>&1 && flatpak info org.keepassxc.KeePassXC >/dev/null 2>&1; then
+    flatpak kill org.keepassxc.KeePassXC 2>/dev/null
+    flatpak run org.keepassxc.KeePassXC >/dev/null 2>&1 &
+fi
+
+# 5. Refresh SwayNC (reload if running, start if not)
+if pgrep -x swaync >/dev/null 2>&1; then
+    swaync-client -R >/dev/null 2>&1
+    swaync-client -rs >/dev/null 2>&1
+else
+    swaync >/dev/null 2>&1 &
+fi
